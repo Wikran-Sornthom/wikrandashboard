@@ -402,6 +402,52 @@
   .or-table-flash { animation: orFlash 1.6s ease; }
   @keyframes orFlash { 0% { background: rgba(20,184,166,0.35); } 100% { background: transparent; } }
 
+  /* ===== ปฏิทินรวม (Big Calendar) ===== */
+  .bigcal-header { display: flex; align-items: center; justify-content: space-between; margin: 12px 0 14px 0; flex-wrap: wrap; gap: 10px; }
+  .bigcal-title { font-size: 1.1rem; font-weight: 700; }
+  .bigcal-nav { display: flex; gap: 6px; }
+  .bigcal-nav button {
+    background: var(--card-bg); border: 1px solid var(--card-border); color: var(--text-main);
+    padding: 7px 13px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; font-weight: 600;
+  }
+  .bigcal-nav button:hover { border-color: var(--blue); }
+  .bigcal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .bigcal-wd { text-align: center; font-size: 0.72rem; color: var(--text-dim); padding-bottom: 4px; font-weight: 600; }
+  .bigcal-day {
+    background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px;
+    min-height: 94px; padding: 5px; cursor: pointer; display: flex; flex-direction: column; gap: 2px;
+  }
+  .bigcal-day:hover { border-color: var(--blue); }
+  .bigcal-day.blank { background: transparent; border: none; cursor: default; }
+  .bigcal-day.today { background: #1e2534; }
+  .bigcal-daynum { font-size: 0.78rem; font-weight: 700; color: var(--text-dim); }
+  .bigcal-day.today .bigcal-daynum { color: var(--blue); }
+  .bigcal-chips { display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
+  .bigcal-chip { font-size: 0.62rem; padding: 1px 4px; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #0b0d11; }
+  .bigcal-chip.ga { background: var(--red); color: #fff; }
+  .bigcal-chip.mac { background: var(--orange); }
+  .bigcal-chip.iva { background: var(--blue); color: #fff; }
+  .bigcal-chip.la { background: var(--green); }
+  .bigcal-chip.gray { background: var(--gray); color: #fff; }
+  .bigcal-chip.purple { background: var(--purple); }
+  .bigcal-chip.teal { background: var(--teal); }
+  .bigcal-more { font-size: 0.62rem; color: var(--text-dim); }
+  .bigcal-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.68rem; color: var(--text-dim); margin: 12px 0 6px 0; }
+  .bigcal-legend .dot { display: inline-block; width: 8px; height: 8px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+  .bigcal-detail { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 16px; margin-top: 16px; }
+  .bigcal-detail-title { font-weight: 700; margin-bottom: 10px; }
+  .bigcal-detail-item {
+    padding: 8px 10px; border-left: 3px solid var(--gray); background: var(--card-bg-2);
+    border-radius: 6px; margin-bottom: 6px; font-size: 0.85rem;
+  }
+  .bigcal-detail-item.ga { border-left-color: var(--red); }
+  .bigcal-detail-item.mac { border-left-color: var(--orange); }
+  .bigcal-detail-item.iva { border-left-color: var(--blue); }
+  .bigcal-detail-item.la { border-left-color: var(--green); }
+  .bigcal-detail-item.gray { border-left-color: var(--gray); }
+  .bigcal-detail-item.purple { border-left-color: var(--purple); }
+  .bigcal-detail-item.teal { border-left-color: var(--teal); }
+
   .checklist-box {
     background: var(--card-bg);
     border: 1px solid var(--card-border);
@@ -464,6 +510,7 @@
 
 <nav class="tabs" id="tabs">
   <button data-tab="overview" class="active">ภาพรวม</button>
+  <button data-tab="calendar">📅 ปฏิทินรวม</button>
   <button data-tab="service">งานบริการ</button>
   <button data-tab="admin">งานบริหาร/กรรมการ</button>
   <button data-tab="research">งานวิจัย</button>
@@ -513,14 +560,8 @@
     <div class="section-desc">ไฟล์แยกในโฟลเดอร์เดียวกัน — เปิดจากที่นี่ได้เมื่อไฟล์อยู่ในโฟลเดอร์เดียวกัน</div>
     <a class="link-card" href="./committee-deadlines.html">
       <div class="card blue"><span class="arrow">→</span>
-        <div class="card-title">Deadline Tracker — งานกรรมการ</div>
-        <div class="card-desc">ติดตามกำหนดส่งงาน/ภารกิจของ Ethic Committee, CRC, Breast Excellent Center</div>
-      </div>
-    </a>
-    <a class="link-card" href="./crc-readiness-dashboard.html">
-      <div class="card purple"><span class="arrow">→</span>
-        <div class="card-title">ความพร้อมจัดตั้ง CRC</div>
-        <div class="card-desc">แดชบอร์ดติดตามความพร้อมก่อนรับตรวจเยี่ยมศูนย์วิจัยทางคลินิก</div>
+        <div class="card-title">Deadline Tracker + ความพร้อม CRC</div>
+        <div class="card-desc">กำหนดส่งงาน 3 คณะกรรมการ + ตารางผ่าตัด/ตีพิมพ์ (แท็บ 1) และ checklist/roadmap เตรียมตรวจเยี่ยม CRC (แท็บ 2 — รวมเข้าไฟล์เดียวกันแล้ว)</div>
       </div>
     </a>
     <a class="link-card" href="./dsc-breast-committee.html">
@@ -541,43 +582,58 @@
   </div>
 </div>
 
+<!-- ===== ปฏิทินรวม ===== -->
+<div class="panel" id="panel-calendar">
+  <div class="section">
+    <div class="section-title">📅 ปฏิทินรวมทุกงาน</div>
+    <div class="section-desc">รวมคิวผ่าตัด (สีตาม anesthesia) + ประชุม/อบรม (สีน้ำเงิน) + deadline กรรมการ/งานวิจัย (สีม่วง/เขียวอมฟ้า) ไว้ในที่เดียว คลิกวันที่เพื่อดูรายละเอียด</div>
+
+    <div class="bigcal-header">
+      <div class="bigcal-nav">
+        <button onclick="shiftBigCalMonth(-1)">← เดือนก่อน</button>
+        <button onclick="goToBigCalToday()">วันนี้</button>
+        <button onclick="shiftBigCalMonth(1)">เดือนถัดไป →</button>
+      </div>
+      <div class="bigcal-title" id="bigCalTitle"></div>
+    </div>
+
+    <div class="bigcal-grid" id="bigCalWrap"></div>
+
+    <div class="bigcal-legend">
+      <span><span class="dot" style="background:var(--red);"></span>ผ่าตัด GA</span>
+      <span><span class="dot" style="background:var(--orange);"></span>ผ่าตัด MAC</span>
+      <span><span class="dot" style="background:var(--blue);"></span>ผ่าตัด IVA / ประชุม-อบรม</span>
+      <span><span class="dot" style="background:var(--green);"></span>ผ่าตัด LA</span>
+      <span><span class="dot" style="background:var(--gray);"></span>ยกเลิก</span>
+      <span><span class="dot" style="background:var(--purple);"></span>Deadline กรรมการ</span>
+      <span><span class="dot" style="background:var(--teal);"></span>ติดตามงานวิจัย</span>
+      <span style="display:inline-flex; align-items:center; gap:4px;"><span style="width:9px; height:9px; border:2px solid var(--green); border-radius:2px; display:inline-block;"></span>วันผ่าตัดปกติ/สำรอง</span>
+      <span style="display:inline-flex; align-items:center; gap:4px;"><span style="width:9px; height:9px; border:2px solid var(--red); border-radius:2px; display:inline-block;"></span>ห้ามจัดคิว</span>
+    </div>
+
+    <div class="bigcal-detail" id="bigCalDetail"></div>
+  </div>
+</div>
+
 <!-- ===== งานบริการ ===== -->
 <div class="panel" id="panel-service">
   <div class="section">
     <div class="section-title">🩺 งานบริการ</div>
-    <div class="section-desc">ตรวจ OPD ศัลยกรรม · ราวน์ผู้ป่วยใน · ผ่าตัดผู้ป่วย · รับปรึกษาต่างแผนก — ยังไม่มีข้อมูลจริงในระบบ เริ่มป้อนข้อมูลได้ทันที</div>
+    <div class="section-desc">ผ่าตัดผู้ป่วย — ดูรายละเอียดคิวผ่าตัดด้านล่าง</div>
   </div>
 
   <div class="section">
-    <div class="section-title">คิว OPD วันนี้/สัปดาห์นี้</div>
-    <div class="empty-state">
-      ยังไม่มีตารางออกตรวจในระบบ<br><br>
-      <b>วิธีเพิ่มข้อมูล:</b> ส่งตารางออกตรวจ OPD หรือบอกวันเวลาที่ออกตรวจแต่ละสัปดาห์ให้ Claude
-      แล้วจะสร้างตารางเตือนล่วงหน้าให้อัตโนมัติ
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-title">รอบราวน์ผู้ป่วยใน</div>
-    <div class="empty-state">
-      ยังไม่มีรายชื่อผู้ป่วยที่ต้องติดตามในระบบ<br><br>
-      <b>วิธีเพิ่มข้อมูล:</b> ส่งรายชื่อ/เตียง/ประเด็นที่ต้องติดตามของผู้ป่วยแต่ละราย
-      Claude จะทำเป็นเช็กลิสต์ราวน์ประจำวันให้
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-title">🗓️ คิวผ่าตัด — วิเคราะห์คิวปัจจุบัน (25 ส.ค.–15 ธ.ค. 2569)</div>
+    <div class="section-title">🗓️ คิวผ่าตัด — วิเคราะห์คิวปัจจุบัน (31 ส.ค.–15 ธ.ค. 2569)</div>
     <div class="section-desc">
-      สรุปจากใบตารางการผ่าตัด งานพยาบาลห้องผ่าตัด ศูนย์ป้องกันและควบคุมโรคมะเร็ง จ.อุบลราชธานี (7 วันผ่าตัดที่บันทึกไว้ล่วงหน้า นับจากวันนี้ 25 ส.ค. 2569 — ล้างวันที่ 24 ส.ค. ออกแล้วเพราะผ่านไปแล้ว)<br>
+      สรุปจากใบตารางการผ่าตัด งานพยาบาลห้องผ่าตัด ศูนย์ป้องกันและควบคุมโรคมะเร็ง จ.อุบลราชธานี (9 วันผ่าตัดที่บันทึกไว้ล่วงหน้า — ลบวันที่ผ่านไปแล้วออกแล้ว 25 และ 28 ส.ค. 2569)<br>
       <b>ข้อควรระวัง:</b> อ่านจากลายมือในเอกสาร อาจคลาดเคลื่อนได้ในบางจุด กรุณาตรวจทานความถูกต้องก่อนใช้อ้างอิงทางการ และตารางนี้อาจไม่ใช่คิวผ่าตัดทั้งหมดของศูนย์ฯ (เฉพาะเท่าที่ปรากฏในภาพที่ส่งมา)<br>
       <i>เว็บนี้เป็นหน้าสาธารณะ — ไม่แสดง HN และอายุผู้ป่วย</i>
     </div>
 
     <div class="stat-row">
-      <div class="stat-tile blue"><div class="n">7</div><div class="l">วันผ่าตัดที่นัดไว้<br>(25 ส.ค.–15 ธ.ค.)</div></div>
-      <div class="stat-tile green"><div class="n">15</div><div class="l">เคสยังอยู่ในคิว<br>(16 นัด − 1 ยกเลิก)</div></div>
-      <div class="stat-tile orange"><div class="n">2.1</div><div class="l">เฉลี่ยเคส/วันผ่าตัด</div></div>
+      <div class="stat-tile blue"><div class="n">9</div><div class="l">วันผ่าตัดที่นัดไว้<br>(31 ส.ค.–15 ธ.ค.)</div></div>
+      <div class="stat-tile green"><div class="n">17</div><div class="l">เคสในคิว</div></div>
+      <div class="stat-tile orange"><div class="n">1.9</div><div class="l">เฉลี่ยเคส/วันผ่าตัด</div></div>
       <div class="stat-tile red"><div class="n">67 วัน</div><div class="l">ช่องว่างคิวยาวสุด<br>(9 ต.ค.→15 ธ.ค.)</div></div>
     </div>
 
@@ -592,33 +648,50 @@
     <div class="pend-item orange">
       <div class="pend-main">
         <div class="pend-tag">สังเกต</div>
-        <div class="pend-title">ช่องว่างคิว 8 ก.ย. → 6 ต.ค. 2569 (28 วัน) และความถี่วันผ่าตัดโดยรวมค่อนข้างห่าง (เฉลี่ย ~1 วันผ่าตัด ทุก 2 สัปดาห์)</div>
-        <div class="pend-sub">เฉลี่ย 2.1 เคส/วันผ่าตัด ถือว่าไม่มาก — ถ้าจำนวนเคสใหม่ยังเข้าคิวต่อเนื่อง ความถี่นี้อาจไม่พอในระยะยาว อาจต้องขอเพิ่มวัน OR หรือเพิ่มจำนวนเคส/วันที่มีอยู่</div>
+        <div class="pend-title">ช่องว่างคิว 8 ก.ย. → 6 ต.ค. 2569 (28 วัน) และความถี่วันผ่าตัดโดยรวมค่อนข้างห่าง (เฉลี่ย ~1 วันผ่าตัด ทุกสัปดาห์)</div>
+        <div class="pend-sub">เฉลี่ย 1.9 เคส/วันผ่าตัด ถือว่าไม่มาก — ถ้าจำนวนเคสใหม่ยังเข้าคิวต่อเนื่อง ความถี่นี้อาจไม่พอในระยะยาว อาจต้องขอเพิ่มวัน OR หรือเพิ่มจำนวนเคส/วันที่มีอยู่</div>
       </div>
     </div>
 
-    <div class="pend-item gray">
+    <div class="pend-item blue">
       <div class="pend-main">
-        <div class="pend-tag">หมายเหตุ</div>
-        <div class="pend-title">1 เคสถูกขีดฆ่า/ยกเลิก (นัด 25 ส.ค.) และ 1 เคสมีบันทึกว่าเคยเลื่อนมาก่อน (เลื่อนจาก 18 ส.ค. มาเป็น 25 ส.ค.)</div>
-        <div class="pend-sub">ควรตรวจสอบว่าเคสที่ยกเลิกได้จัดคิวใหม่ให้แล้วหรือยัง เพื่อไม่ให้ตกหล่นออกจากระบบ</div>
+        <div class="pend-tag">📌 ข้อจำกัดวันผ่าตัด</div>
+        <div class="pend-title">ห้ามจัดคิวผ่าตัดวันที่ 22, 28-29 ก.ย. 2569</div>
+        <div class="pend-sub">22 ก.ย. — ตรงกับวันอบรม FERCIT 8.30-16.30 น. ใช้วันที่ 18 ก.ย. 2569 แทนได้ · 28-29 ก.ย. — คุณหมอไม่ว่าง (ลา)</div>
+      </div>
+    </div>
+
+    <div class="pend-item red">
+      <div class="pend-main">
+        <div class="pend-tag">⚠️ ชนกับนัดประชุม</div>
+        <div class="pend-title">1 ก.ย. 2569 09.30 น. — นัดประชุมสเปคเครื่องสแกนมะเร็ง ชนกับคิวผ่าตัดวันเดียวกัน</div>
+        <div class="pend-sub">ควรตรวจสอบเวลาเริ่มผ่าตัดก่อนยืนยันเวลาประชุม หรือเลื่อนประชุม</div>
+      </div>
+    </div>
+
+    <div class="pend-item red">
+      <div class="pend-main">
+        <div class="pend-tag">⚠️ วันที่ซ้อนกัน 3 อย่าง</div>
+        <div class="pend-title">31 ส.ค. 2569 — คิวผ่าตัด (6 เคส) + ซ้อมเวที MSO 12.00-13.00 + ประชุม Colonoscopy 13.00-15.00</div>
+        <div class="pend-sub">วันเดียวกันมีทั้งคิวผ่าตัดเต็มวัน ซ้อมวางตำแหน่งบนเวทีที่สุนีย์ตอนเที่ยง และประชุม Webex ตอนบ่าย — ควรวางแผนเวลาเดินทาง/ลำดับงานให้รอบคอบ หรือพิจารณาเลื่อนรายการใดรายการหนึ่ง</div>
       </div>
     </div>
 
     <div class="stat-row" style="margin-top:14px;">
-      <div class="stat-tile blue"><div class="n">7</div><div class="l">เต้านม (ก้อน/CA/DCIS)</div></div>
-      <div class="stat-tile teal"><div class="n">6</div><div class="l">ลำไส้ใหญ่-ทวารหนัก<br>(CA/เฝ้าระวัง)</div></div>
-      <div class="stat-tile gray"><div class="n">2</div><div class="l">อื่นๆ (ก้อนไขมัน/ผิวหนัง/EGD)</div></div>
+      <div class="stat-tile blue"><div class="n">10</div><div class="l">เต้านม (ก้อน/CA/DCIS)</div></div>
+      <div class="stat-tile teal"><div class="n">4</div><div class="l">ลำไส้ใหญ่-ทวารหนัก<br>(CA/เฝ้าระวัง)</div></div>
+      <div class="stat-tile gray"><div class="n">3</div><div class="l">อื่นๆ (ก้อนไขมัน/ผิวหนัง/EGD)</div></div>
     </div>
     <div class="stat-row">
-      <div class="stat-tile red"><div class="n">5</div><div class="l">GA (ผ่าตัดใหญ่)</div></div>
-      <div class="stat-tile orange"><div class="n">3</div><div class="l">MAC</div></div>
-      <div class="stat-tile blue"><div class="n">4</div><div class="l">IVA</div></div>
+      <div class="stat-tile red"><div class="n">9</div><div class="l">GA (ผ่าตัดใหญ่)</div></div>
+      <div class="stat-tile orange"><div class="n">2</div><div class="l">MAC</div></div>
+      <div class="stat-tile blue"><div class="n">3</div><div class="l">IVA</div></div>
       <div class="stat-tile green"><div class="n">3</div><div class="l">LA</div></div>
     </div>
 
     <div class="section-title" style="font-size:0.88rem; margin-top:18px;">📅 ปฏิทินคิวผ่าตัด</div>
-    <div class="section-desc">จุดสีใต้วันที่ = anesthesia ของแต่ละเคสในวันนั้น — เห็นช่องว่างของคิว (เดือน พ.ย.) ได้ชัดเจนกว่าตาราง คลิกวันที่มีเคสเพื่อเลื่อนไปดูรายละเอียดด้านล่าง</div>
+    <div class="section-desc">จุดสีใต้วันที่ = anesthesia ของแต่ละเคสในวันนั้น — เห็นช่องว่างของคิว (เดือน พ.ย.) ได้ชัดเจนกว่าตาราง คลิกวันที่มีเคสเพื่อเลื่อนไปดูรายละเอียดด้านล่าง<br>
+      กรอบสีเขียว = วันผ่าตัดปกติ (จันทร์-อังคาร ทุกสัปดาห์ หรือวันสำรอง) · กรอบสีแดง = วันที่ห้ามจัดคิวผ่าตัด</div>
     <div class="or-cal-wrap" id="orCalendarWrap"></div>
     <div class="or-cal-legend">
       <span><span class="dot" style="background:var(--red);"></span>GA</span>
@@ -626,6 +699,8 @@
       <span><span class="dot" style="background:var(--blue);"></span>IVA</span>
       <span><span class="dot" style="background:var(--green);"></span>LA</span>
       <span><span class="dot" style="background:var(--gray);"></span>ยกเลิก</span>
+      <span style="display:inline-flex; align-items:center; gap:4px;"><span style="width:9px; height:9px; border:2px solid var(--green); border-radius:2px; display:inline-block;"></span>วันผ่าตัดปกติ/สำรอง</span>
+      <span style="display:inline-flex; align-items:center; gap:4px;"><span style="width:9px; height:9px; border:2px solid var(--red); border-radius:2px; display:inline-block;"></span>ห้ามจัดคิว</span>
     </div>
 
     <div class="section-title" style="font-size:0.88rem; margin-top:18px;">🔍 กรองรายการ</div>
@@ -646,14 +721,6 @@
     <div class="sync-note">ที่มา: ใบตารางการผ่าตัดที่คุณหมอส่งมา (21 ส.ค. 2569) — หน้านี้เป็นเวอร์ชันสาธารณะ ไม่แสดง HN/อายุผู้ป่วย</div>
   </div>
 
-  <div class="section">
-    <div class="section-title">รับปรึกษาต่างแผนก (Consult)</div>
-    <div class="empty-state">
-      ยังไม่มี consult ค้างอยู่ในระบบ<br><br>
-      <b>วิธีเพิ่มข้อมูล:</b> ส่งแผนกที่ปรึกษามา วันที่รับเรื่อง และประเด็นที่ต้องตอบกลับ
-      Claude จะติดตามให้ไม่ตกหล่นและแจ้งเตือนเมื่อค้างนาน
-    </div>
-  </div>
 </div>
 
 <!-- ===== งานบริหาร/กรรมการ ===== -->
@@ -664,14 +731,8 @@
     <div class="grid2">
       <a class="link-card" href="./committee-deadlines.html">
         <div class="card blue"><span class="arrow">→</span>
-          <div class="card-title">Deadline Tracker</div>
-          <div class="card-desc">กำหนดส่งงาน/ภารกิจของทั้ง 3 คณะกรรมการ</div>
-        </div>
-      </a>
-      <a class="link-card" href="./crc-readiness-dashboard.html">
-        <div class="card purple"><span class="arrow">→</span>
-          <div class="card-title">ความพร้อมจัดตั้ง CRC</div>
-          <div class="card-desc">Checklist และ roadmap เตรียมรับตรวจเยี่ยม</div>
+          <div class="card-title">Deadline Tracker + ความพร้อม CRC</div>
+          <div class="card-desc">กำหนดส่งงาน 3 คณะกรรมการ + ตารางผ่าตัด/ตีพิมพ์ (แท็บ 1) และ checklist/roadmap เตรียมตรวจเยี่ยม CRC (แท็บ 2 — รวมเข้าไฟล์เดียวกันแล้ว)</div>
         </div>
       </a>
       <a class="link-card" href="./dsc-breast-committee.html">
@@ -751,9 +812,15 @@
   </div>
 
   <div class="section">
-    <div class="section-title">ติดตามหลัง submission (2 เรื่อง)</div>
+    <div class="section-title">ติดตามหลัง submission</div>
     <div class="section-desc">นับจากวันที่ submit อัตโนมัติ — สีจะเปลี่ยนเมื่อใกล้ถึงรอบที่ควรเข้าไปเช็กสถานะ/ทวงถาม</div>
     <div id="submissionCards"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">เรื่องที่ปิดแล้ว (rejected/withdrawn)</div>
+    <div class="section-desc">เก็บไว้อ้างอิงประวัติ ไม่รวมในตัวนับถอยหลังของแท็บภาพรวม</div>
+    <div id="closedSubmissionCards"></div>
   </div>
 
   <div class="section">
@@ -943,16 +1010,46 @@
       note: "ระบบ ScholarOne Manuscripts — เช็กสถานะได้ตลอดเวลาผ่าน Author Center (mc.manuscriptcentral.com/apjph)"
     },
     {
+      journal: "Cancer Diagnosis & Prognosis (CDP), IIAR",
+      manuscriptId: "รอเลข manuscript (ได้แค่ acknowledgement)",
+      title: "De novo versus recurrent metastatic breast cancer: a flexible parametric survival model",
+      authors: "Sornthom W",
+      submitted: "2026-08-26",
+      status: "Submitted — ได้รับ acknowledgement แล้ว รอเข้าสู่ peer review",
+      followUpDays: 60,
+      note: "ยื่นใหม่หลังจากต้นฉบับเดิม (APJCP-2608-13809) ถูก reject — ติดตามผ่านระบบจัดการวารสารออนไลน์ของ IIAR"
+    },
+  ];
+
+  // ===== งานวิจัยที่ถูกปฏิเสธ/ปิดเรื่องแล้ว (เก็บไว้อ้างอิง ไม่รวมในนับถอยหลัง) =====
+  const closedSubmissions = [
+    {
       journal: "Asian Pacific Journal of Cancer Prevention (APJCP)",
       manuscriptId: "APJCP-2608-13809",
       title: "Survival prediction in de novo Stage IV versus distant metastatic recurrent breast cancer: a single-center cohort with flexible parametric modelling",
-      authors: "Sornthom W",
       submitted: "2026-08-09",
-      status: "Received — เข้าสู่กระบวนการ peer review",
-      followUpDays: 90,
-      note: "ติดต่อสอบถามผ่านระบบบรรณาธิการเท่านั้น — ทีมงานตอบกลับภายใน 5-8 วัน"
+      closedDate: "2026-08-26",
+      outcome: "Rejected — ไม่ผ่านเกณฑ์ priority criteria",
+      note: "ยื่นใหม่ในชื่อเรื่องที่ปรับแล้วไปยัง CDP (ดูรายการด้านบน)"
     },
   ];
+
+  function renderClosedSubmissions() {
+    const wrap = document.getElementById("closedSubmissionCards");
+    if (!wrap) return;
+    if (closedSubmissions.length === 0) { wrap.innerHTML = ""; return; }
+    wrap.innerHTML = closedSubmissions.map(s => `
+      <div class="sub-card" style="opacity:0.6; border-left-color: var(--gray);">
+        <div class="sub-info">
+          <div class="sub-journal">${s.journal}</div>
+          <div class="sub-title" style="text-decoration:line-through;">${s.title}</div>
+          <div class="sub-meta">Manuscript ID: <code>${s.manuscriptId}</code> · Submit: ${s.submitted} · ปิดเรื่อง: ${s.closedDate}</div>
+          <span class="sub-status">${s.outcome}</span>
+          <div class="sub-note">${s.note}</div>
+        </div>
+      </div>
+    `).join("");
+  }
 
   function daysSince(dateStr) {
     const today = new Date(); today.setHours(0,0,0,0);
@@ -993,6 +1090,7 @@
     }).join("");
   }
   renderSubmissions();
+  renderClosedSubmissions();
 
   // ===== งานจุกจิก ===== (อัปเดตโดย Claude เมื่อมีรายการใหม่ หรือเมื่อเรื่องปิดแล้ว)
   const miscTasks = [
@@ -1025,8 +1123,44 @@
   }
   renderMiscTasks();
 
-  // ===== งานจุกจิก: อบรม/ประชุมออนไลน์ที่ต้องเข้าร่วมตามวันเวลา (ตั้งเตือนจริงคู่กันแล้วผ่าน scheduled task) =====
+  // ===== งานจุกจิก: อบรม/ประชุมออนไลน์ที่ต้องเข้าร่วมตามวันเวลา =====
   const trainingEvents = [
+    {
+      title: "ซ้อมวางตำแหน่งบนเวที — งานแสดง MSO (ภารกิจวิชาการ 4 ก.ย. ที่สุนีย์)",
+      date: "2026-08-31", time: "12.00–13.00",
+      detail: "ห้องประชุมชั้น 8 ที่สุนีย์ — มีอาหารกลางวัน (เลื่อนจากเดิม พฤ 27 ส.ค. มาเป็นวันนี้) ⚠️ ชนกับประชุม Colonoscopy (13.00-15.00 Webex) และคิวผ่าตัดวันเดียวกัน (6 เคส) ควรเช็กเวลาให้รอบคอบ",
+      link: ""
+    },
+    {
+      title: "รับสไบ + ซ้อมใหญ่ — งานแสดง MSO",
+      date: "2026-09-03", time: "หลัง tumor conference (ยังไม่ระบุเวลาแน่นอน)",
+      detail: "ต่อเนื่องจาก tumor conference วันเดียวกัน",
+      link: ""
+    },
+    {
+      title: "งานภารกิจวิชาการ + การแสดง MSO",
+      date: "2026-09-04", time: "ยังไม่ระบุเวลาแน่นอน",
+      detail: "จัดที่สุนีย์ (Sunee Tower) — วันงานจริง",
+      link: ""
+    },
+    {
+      title: "ประชุมหารือเพิ่มศักยภาพระบบส่องกล้องตรวจคัดกรอง Colonoscopy",
+      date: "2026-08-31", time: "13.00–15.00",
+      detail: "จัดโดยสถาบันมะเร็งแห่งชาติ ผ่านระบบ Webex — เอกสารเชิญประชุมเลขรับที่ 5094 ลว. 27 ส.ค. 69 (กลุ่มงานศัลยศาสตร์เป็นผู้ดำเนินการ)",
+      link: ""
+    },
+    {
+      title: "ประชุมสเปคเครื่องสแกนมะเร็ง",
+      date: "2026-09-01", time: "09.30",
+      detail: "⚠️ ชนกับคิวผ่าตัดวันเดียวกัน ควรตรวจสอบเวลาเริ่มผ่าตัดก่อนยืนยันประชุม",
+      link: ""
+    },
+    {
+      title: "อบรมหลักสูตรปกป้องอาสาสมัคร (Human Subject Protection) FERCIT + วช.",
+      date: "2026-09-22", time: "08.30–16.30",
+      detail: "จัดโดยคณะกรรมการจริยธรรมการวิจัยในมนุษย์ รพ.มะเร็งอุบลราชธานี — อบรมออนไลน์ผ่าน Zoom ฟรี ต้องลงทะเบียนภายใน 15 ก.ย. 69 (research.ubcc@gmail.com / 045-319650 ต่อ 7702) — ตรงกับวันที่บล็อกคิวผ่าตัดไว้แล้ว",
+      link: ""
+    },
   ];
 
   function renderTrainingCards() {
@@ -1040,9 +1174,8 @@
       <div class="card blue">
         <div class="card-title">🎥 ${t.title}</div>
         <div class="card-desc">
-          ${t.date} เวลา ${t.time} น. · ${t.detail}<br>
-          <a href="${t.link}" style="color: var(--blue);">${t.link}</a><br>
-          <b>ตั้งเตือนอัตโนมัติตรงเวลาแล้ว</b>
+          ${t.date} เวลา ${t.time} น. · ${t.detail}
+          ${t.link ? `<br><a href="${t.link}" style="color: var(--blue);">${t.link}</a>` : ""}
         </div>
       </div>
     `).join("");
@@ -1051,6 +1184,11 @@
 
   // ===== งานบริหาร/กรรมการ: คัดลอกจาก committee-deadlines.html ด้วยมือ (sync ทุกครั้งที่ไฟล์นั้นมีการเปลี่ยนแปลง) =====
   const committeeItems = [
+    {
+      title: "ลงทะเบียนอบรม Human Subject Protection (FERCIT + วช.)",
+      sub: "Ethic Committee — อบรม 22 ก.ย. 69 ผ่าน Zoom ฟรี",
+      deadline: "2026-09-15"
+    },
   ];
 
   // ===== รวมงานค้างทั้งหมดสำหรับแท็บภาพรวม =====
@@ -3102,23 +3240,26 @@ const principles = [
 
   // ===== คิวผ่าตัด: ปฏิทิน + ตัวกรอง (เวอร์ชันสาธารณะ — ไม่มี HN/อายุ) =====
   const orQueue = [
-    { date: "2026-08-25", dateLabel: "อังคาร 25 ส.ค. 2569", dx: "CA peritoneum c/ colostomy", op: "Colonoscopy via colostomy and anus", anes: "IVA", dxCat: "colorectal", cancelled: true, note: "ยกเลิก (off)" },
-    { date: "2026-08-25", dateLabel: "อังคาร 25 ส.ค. 2569", dx: "Chronic dyspepsia", op: "EGD", anes: "MAC", dxCat: "other", cancelled: false, note: "เลื่อนจาก 18 ส.ค." },
-    { date: "2026-08-25", dateLabel: "อังคาร 25 ส.ค. 2569", dx: "Lt. breast mass", op: "Excision Lt. breast mass (US-guided)", anes: "MAC", dxCat: "breast", cancelled: false, note: "" },
-    { date: "2026-08-25", dateLabel: "อังคาร 25 ส.ค. 2569", dx: "CA Rt. breast", op: "Wide excision Rt. breast (US-guided) + SNBx", anes: "GA", dxCat: "breast", cancelled: false, note: "" },
-    { date: "2026-08-25", dateLabel: "อังคาร 25 ส.ค. 2569", dx: "CA rectum s/p LAR", op: "Colonoscopy (เฝ้าระวัง)", anes: "IVA", dxCat: "colorectal", cancelled: false, note: "" },
-
-    { date: "2026-08-28", dateLabel: "ศุกร์ 28 ส.ค. 2569", dx: "CA cecum s/p Sx c/ Lynch syndrome", op: "Colonoscopy (เฝ้าระวัง)", anes: "IVA", dxCat: "colorectal", cancelled: false, note: "" },
-
     { date: "2026-08-31", dateLabel: "จันทร์ 31 ส.ค. 2569", dx: "Lipoma at back", op: "Excision lipoma at back", anes: "LA", dxCat: "other", cancelled: false, note: "" },
     { date: "2026-08-31", dateLabel: "จันทร์ 31 ส.ค. 2569", dx: "Lt. breast mass", op: "Excision Lt. breast mass (US-guided)", anes: "LA", dxCat: "breast", cancelled: false, note: "" },
     { date: "2026-08-31", dateLabel: "จันทร์ 31 ส.ค. 2569", dx: "Lt. breast mass", op: "Excision Lt. breast mass", anes: "MAC", dxCat: "breast", cancelled: false, note: "" },
     { date: "2026-08-31", dateLabel: "จันทร์ 31 ส.ค. 2569", dx: "Lt. breast mass", op: "Excision Lt. breast mass", anes: "LA", dxCat: "breast", cancelled: false, note: "" },
+    { date: "2026-08-31", dateLabel: "จันทร์ 31 ส.ค. 2569", dx: "CA Rt. breast", op: "Re-wide excision + SLNBx Rt. breast (US-guided)", anes: "GA", dxCat: "breast", cancelled: false, note: "" },
+    { date: "2026-08-31", dateLabel: "จันทร์ 31 ส.ค. 2569", dx: "Rt. breast mass", op: "Excision Rt. breast mass (US-guided)", anes: "GA", dxCat: "breast", cancelled: false, note: "" },
+
+    { date: "2026-09-01", dateLabel: "อังคาร 1 ก.ย. 2569", dx: "Multifocal CA Lt. breast", op: "TM with SLNBx Lt. breast + silicone implant reconstruction", anes: "GA", dxCat: "breast", cancelled: false, note: "" },
+
+    { date: "2026-09-07", dateLabel: "จันทร์ 7 ก.ย. 2569", dx: "CA Lt. breast", op: "Wide excision (US-guided) + SLNBx Lt. breast", anes: "GA", dxCat: "breast", cancelled: false, note: "" },
 
     { date: "2026-09-08", dateLabel: "อังคาร 8 ก.ย. 2569", dx: "DCIS Lt. breast", op: "Total mastectomy + SNBx + silicone implant Lt.", anes: "GA", dxCat: "breast", cancelled: false, note: "" },
     { date: "2026-09-08", dateLabel: "อังคาร 8 ก.ย. 2569", dx: "CA colon s/p Sx", op: "Colonoscopy (เฝ้าระวัง)", anes: "IVA", dxCat: "colorectal", cancelled: false, note: "OPD case" },
 
+    { date: "2026-09-14", dateLabel: "จันทร์ 14 ก.ย. 2569", dx: "Gastritis", op: "EGD", anes: "IVA", dxCat: "other", cancelled: false, note: "OPD case" },
+
+    { date: "2026-09-15", dateLabel: "อังคาร 15 ก.ย. 2569", dx: "CA Rt. breast s/p NACT", op: "Rt. MRM + Lt. TM", anes: "GA", dxCat: "breast", cancelled: false, note: "" },
+
     { date: "2026-10-06", dateLabel: "อังคาร 6 ต.ค. 2569", dx: "Rectal injury s/p repair c/ loop colostomy", op: "Sigmoidoscopy + colostomy closure", anes: "GA", dxCat: "colorectal", cancelled: false, note: "" },
+    { date: "2026-10-06", dateLabel: "อังคาร 6 ต.ค. 2569", dx: "Lipoma at Rt. lateral chest wall", op: "Excision lipoma, Rt. lateral chest wall", anes: "MAC", dxCat: "other", cancelled: false, note: "" },
 
     { date: "2026-10-09", dateLabel: "ศุกร์ 9 ต.ค. 2569", dx: "Microcalcification Rt. breast", op: "Wire-guided localization + excision Rt. breast (US-guided)", anes: "GA", dxCat: "breast", cancelled: false, note: "ใส่ wire หลายจุด" },
 
@@ -3163,6 +3304,15 @@ const principles = [
     setTimeout(() => el.classList.remove("or-table-flash"), 1600);
   }
 
+  // ===== วันผ่าตัดประจำ / วันที่ห้าม-สำรอง (เวอร์ชันสาธารณะ — เหตุผลไม่ระบุรายละเอียดส่วนตัว) =====
+  const OR_ROUTINE_WEEKDAYS = [1, 2]; // จันทร์=1, อังคาร=2 — วันผ่าตัดปกติทุกสัปดาห์
+  const OR_BLOCKED_DATES = {
+    "2026-09-22": "ห้ามจัดคิวผ่าตัดวันนี้ — ตรงกับวันอบรม FERCIT (Human Subject Protection) 8.30-16.30 น.",
+    "2026-09-28": "ไม่ว่าง (ลา)",
+    "2026-09-29": "ไม่ว่าง (ลา)",
+  };
+  const OR_ALT_DATES = ["2026-09-18"]; // วันสำรองแทนวันที่ห้าม
+
   function renderOrCalendar() {
     const wrap = document.getElementById("orCalendarWrap");
     if (!wrap) return;
@@ -3176,17 +3326,23 @@ const principles = [
       for (let i = 0; i < firstWd; i++) cells += `<div class="or-cal-day blank"></div>`;
       for (let d = 1; d <= daysInMonth; d++) {
         const iso = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        const dow = new Date(y, m - 1, d).getDay();
         const dayCases = orQueue.filter(c => c.date === iso);
         const matched = dayCases.filter(matchesOrFilter);
         const hasAny = dayCases.length > 0;
         const hasMatch = matched.length > 0;
         let cls = "or-cal-day";
         if (hasAny) cls += hasMatch ? " has-case" : " dim";
+        let frameStyle = "";
+        if (OR_BLOCKED_DATES[iso]) frameStyle = "border:2px solid var(--red);";
+        else if (OR_ALT_DATES.includes(iso) || OR_ROUTINE_WEEKDAYS.includes(dow)) frameStyle = "border:2px solid var(--green);";
         const dots = matched.slice(0, 5).map(c =>
           `<span class="dot ${c.cancelled ? "cancelled" : c.anes.toLowerCase()}"></span>`
         ).join("");
-        const title = hasAny ? `${dayCases.length} เคส` : "";
-        cells += `<div class="${cls}" ${hasMatch ? `onclick="scrollToOrDate('${iso}')"` : ""} title="${title}">${d}${hasAny ? `<div class="dotrow">${dots}</div>` : ""}</div>`;
+        let title = hasAny ? `${dayCases.length} เคส` : "";
+        if (OR_BLOCKED_DATES[iso]) title = (title ? title + " — " : "") + OR_BLOCKED_DATES[iso];
+        if (OR_ALT_DATES.includes(iso)) title = (title ? title + " — " : "") + "วันสำรองแทนวันที่ห้าม";
+        cells += `<div class="${cls}" style="${frameStyle}" ${hasMatch ? `onclick="scrollToOrDate('${iso}')"` : ""} title="${title}">${d}${hasAny ? `<div class="dotrow">${dots}</div>` : ""}</div>`;
       }
       return `<div class="or-cal-month"><div class="or-cal-month-title">${monthNames[m]} ${y + 543}</div><div class="or-cal-grid">${wdShort.map(w => `<div class="or-cal-wd">${w}</div>`).join("")}${cells}</div></div>`;
     }).join("");
@@ -3228,6 +3384,97 @@ const principles = [
   renderOrChips();
   renderOrCalendar();
   renderOrTable();
+
+  /* ===================== ปฏิทินรวม (Big Calendar) ===================== */
+  const BIGCAL_TODAY_ISO = "2026-08-28";
+
+  function addDaysISO(dateStr, days) {
+    const d = new Date(dateStr + "T00:00:00");
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function getCalendarEvents(iso) {
+    const events = [];
+    orQueue.filter(c => c.date === iso).forEach(c => {
+      events.push({ color: c.cancelled ? "gray" : c.anes.toLowerCase(), label: (c.cancelled ? "❌ ยกเลิก: " : "🔪 ") + c.dx });
+    });
+    trainingEvents.filter(t => t.date === iso).forEach(t => {
+      events.push({ color: "iva", label: "🎥 " + t.title });
+    });
+    committeeItems.filter(c => c.deadline === iso).forEach(c => {
+      events.push({ color: "purple", label: "🏛️ " + c.title });
+    });
+    submissions.forEach(s => {
+      if (addDaysISO(s.submitted, s.followUpDays) === iso) {
+        events.push({ color: "teal", label: "🔬 ติดตาม: " + s.journal });
+      }
+    });
+    return events;
+  }
+
+  let bigCalMonth = new Date(2026, 7, 1); // สิงหาคม 2569 — จุดเริ่มต้นของข้อมูลในระบบนี้
+
+  function renderBigCalendar() {
+    const wrap = document.getElementById("bigCalWrap");
+    if (!wrap) return;
+    const y = bigCalMonth.getFullYear();
+    const m = bigCalMonth.getMonth();
+    const monthNamesTH = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
+    document.getElementById("bigCalTitle").textContent = monthNamesTH[m] + " " + (y + 543);
+
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
+    const firstWd = new Date(y, m, 1).getDay();
+    const wdShort = ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"];
+
+    let html = wdShort.map(w => `<div class="bigcal-wd">${w}</div>`).join("");
+    for (let i = 0; i < firstWd; i++) html += `<div class="bigcal-day blank"></div>`;
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const iso = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      const dow = new Date(y, m, d).getDay();
+      const events = getCalendarEvents(iso);
+      let frameStyle = "";
+      if (OR_BLOCKED_DATES[iso]) frameStyle = "border:2px solid var(--red);";
+      else if (OR_ALT_DATES.includes(iso) || OR_ROUTINE_WEEKDAYS.includes(dow)) frameStyle = "border:2px solid var(--green);";
+      const isToday = iso === BIGCAL_TODAY_ISO;
+      const chips = events.slice(0, 3).map(e => `<div class="bigcal-chip ${e.color}" title="${e.label}">${e.label}</div>`).join("");
+      const more = events.length > 3 ? `<div class="bigcal-more">+${events.length - 3} เพิ่มเติม</div>` : "";
+      html += `<div class="bigcal-day ${isToday ? "today" : ""}" style="${frameStyle}" onclick="selectBigCalDay('${iso}')">
+        <div class="bigcal-daynum">${d}</div>
+        <div class="bigcal-chips">${chips}${more}</div>
+      </div>`;
+    }
+    wrap.innerHTML = html;
+  }
+
+  function shiftBigCalMonth(delta) {
+    bigCalMonth = new Date(bigCalMonth.getFullYear(), bigCalMonth.getMonth() + delta, 1);
+    renderBigCalendar();
+  }
+
+  function goToBigCalToday() {
+    bigCalMonth = new Date(2026, 7, 1);
+    renderBigCalendar();
+    selectBigCalDay(BIGCAL_TODAY_ISO);
+  }
+
+  function selectBigCalDay(iso) {
+    const wrap = document.getElementById("bigCalDetail");
+    if (!wrap) return;
+    const events = getCalendarEvents(iso);
+    const d = new Date(iso + "T00:00:00");
+    const label = d.toLocaleDateString("th-TH", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    if (events.length === 0) {
+      wrap.innerHTML = `<div class="bigcal-detail-title">${label}</div><div class="empty-state">ไม่มีนัดหมายในวันนี้</div>`;
+      return;
+    }
+    wrap.innerHTML = `<div class="bigcal-detail-title">${label}</div>` +
+      events.map(e => `<div class="bigcal-detail-item ${e.color}">${e.label}</div>`).join("");
+  }
+
+  renderBigCalendar();
+  selectBigCalDay(BIGCAL_TODAY_ISO);
 
   const tabs = document.querySelectorAll('#tabs button');
   tabs.forEach(btn => {
