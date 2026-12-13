@@ -158,15 +158,33 @@ async def synth(text: str, voice: str, rate: str, pitch: str, out: Path, retries
         await asyncio.sleep(1.5 * (attempt + 1))
 
 
+def join_with_pauses(parts: list[Path], out: Path, pause: float, workdir: Path) -> None:
+    """ต่อเสียงหลายท่อนเป็นไฟล์เดียว คั่นด้วยความเงียบ (ใช้กับเครื่องหมาย / ในบท)"""
+    silence = bytes(2 * int(pause * SAMPLE_RATE))
+    frames = []
+    for k, part in enumerate(parts):
+        wav = part.with_suffix(".wav")
+        to_wav(part, wav)
+        with wave.open(str(wav)) as w:
+            frames.append(w.readframes(w.getnframes()))
+    with wave.open(str(out), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SAMPLE_RATE)
+        w.writeframes(silence.join(frames))
+
+
 async def synth_all(cues, args, workdir: Path) -> list[Path]:
     sem = asyncio.Semaphore(args.concurrency)
-    raw: list[Path] = [workdir / f"raw_{c.index:05d}.mp3" for c in cues]
+    raw: list[Path] = [workdir / f"raw_{c.index:05d}.wav" for c in cues]
     done = 0
 
     async def one(i: int, c: Cue):
         nonlocal done
+        pieces = [t.strip() for t in c.text.split("/") if t.strip()]
+        parts = [workdir / f"raw_{c.index:05d}_{k:02d}.mp3" for k in range(len(pieces))]
         async with sem:
-            await synth(c.text, c.voice or args.voice, args.rate, args.pitch, raw[i])
+            for text, part in zip(pieces, parts):
+                await synth(text, c.voice or args.voice, args.rate, args.pitch, part)
+        join_with_pauses(parts, raw[i], args.pause, workdir)
         done += 1
         print(f"\r  สังเคราะห์เสียง {done}/{len(cues)}", end="", file=sys.stderr, flush=True)
 
@@ -226,8 +244,16 @@ def build_timeline(cues: list[Cue], raw: list[Path], args, workdir: Path) -> Pat
     return dub
 
 
+def has_audio(video: str) -> bool:
+    out = run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", video])
+    return bool(out.strip())
+
+
 def export(dub: Path, args) -> None:
     out = Path(args.output)
+    if args.video and not args.mute_original and not has_audio(args.video):
+        print("  วิดีโอไม่มีเสียงต้นฉบับ — ใส่เสียงพากย์อย่างเดียว", file=sys.stderr)
+        args.mute_original = True
     if args.video:
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", args.video, "-i", str(dub)]
         if args.mute_original:
@@ -265,6 +291,7 @@ def main(argv=None) -> None:
     p.add_argument("--pitch", default="+0Hz", help="ระดับเสียง เช่น +5Hz, -10Hz")
     p.add_argument("--max-speed", type=float, default=1.6, help="เร่งเสียงได้สูงสุดกี่เท่าเพื่อให้พอดีซับ (ค่าเริ่ม 1.6)")
     p.add_argument("--overflow", type=float, default=0.6, help="ยอมให้เสียงล้นเวลาจบซับได้กี่วินาที ถ้าไม่ชนซับถัดไป")
+    p.add_argument("--pause", type=float, default=0.3, help="ความยาวช่วงหยุดตรงเครื่องหมาย / ในบท (วินาที)")
     p.add_argument("--gap", type=float, default=0.35, help="เว้นช่วงระหว่างประโยค (โหมด .txt)")
     p.add_argument("--mute-original", action="store_true", help="ตัดเสียงต้นฉบับออกทั้งหมด")
     p.add_argument("--bg-volume", type=float, default=0.15, help="ความดังเสียงต้นฉบับ (0-1)")
